@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const data=[
+ ['Frostfall','雪山斷橋','動作','動作救援','守橋反擊','frost-key',34,'Frostfall','握緊長槍，反擊狼群、修好斷橋，護送村民穿越雪山。'],
  ['TempestWitch','暴風魔女','射擊','飛行射擊','吸彈反擊','portrait',32,'Tempest Witch','移動滑鼠飛行，按住吸收紅彈，放開反擊。'],
  ['HatchRush','龍蛋大逃亡','休閒','彈射冒險','空中衝刺','key',46,'Hatch Rush','瞄準木架彈射小龍，在半空中轉向，救回被困的同伴。'],
  ['Matsuri','彈刃夜祭','動作','動作闖關','連擊反彈','fox',19,'Matsuri Lunar Ricochet','在百鬼出沒的祭典裡，藉著反彈斬出一條生路。'],
@@ -13,7 +14,7 @@ const data=[
 ];
 const games=data.map(([id,title,genre,style,tag,art,y,en,description,extra])=>({id,title,genre,style,tag,art,y,en,description,extra}));
 const byId=id=>games.find(g=>g.id===id);
-const slides=[games[7],games[1],games[3],games[5]];
+const slides=['Frostfall','NightExpress_Atlas','HatchRush','Tidebreak','NightExpress_X'].map(byId);
 const img=id=>window.arcadeArt?.[id]||'art/'+id+'.webp';
 const ico=id=>'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>';
 const set=(e,k,v)=>e.setAttribute(k,v);
@@ -45,7 +46,7 @@ function hero(n){
  slide=(n+slides.length)%slides.length;
  const g=slides[slide], [name,sub]=g.title.split('｜');
  const el=$('.visual');
- el.style.backgroundImage='url("'+img(g.art)+'")';el.style.setProperty('--position',[18,32,22,17][slide]+'%');el.style.setProperty('--mobile',[73,90,80,79][slide]+'%');
+ el.style.backgroundImage='url("'+img(g.art)+'")';el.style.setProperty('--position',[32,18,32,22,17][slide]+'%');el.style.setProperty('--mobile',[73,73,90,80,79][slide]+'%');
  $('#heroTitle').innerHTML=name+(sub?'<small>'+sub+'</small>':'');$('#pitch').textContent=g.description;
  $('#play').onclick=()=>play(g);heart($('#save'),g);
  $$('#dots button').forEach((b,i)=>set(b,'aria-pressed',String(i===slide)));
